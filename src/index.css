@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg-light: #fcf4f5; /* Very soft pastel pink from card */
+  --bg-white: #ffffff;
+  --drip-pink: #d197a6; /* Dusty pink from card */
+  --gold-accent: #c6a364;
+  --gold-light: #e8d3a2;
+  --text-dark: #3a2e31;
+  --text-muted: #8a7a7e;
+  
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-soft: 0 10px 40px -10px rgba(209, 151, 166, 0.25);
+  --shadow-hover: 0 20px 40px -5px rgba(209, 151, 166, 0.35);
+  --shadow-gold: 0 8px 25px -5px rgba(198, 163, 100, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-light);
+  /* Geometric gold thin lines from the second image as a subtle background pattern */
+  background-image: 
+    linear-gradient(rgba(252, 244, 245, 0.95), rgba(252, 244, 245, 0.95)),
+    repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(198, 163, 100, 0.1) 100px, rgba(198, 163, 100, 0.1) 102px);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: transparent;
+  min-height: 100vh;
+  padding-bottom: 120px;
+  position: relative;
+}
+
+/* Header */
+.header {
+  position: relative;
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.drip-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 250' preserveAspectRatio='none'%3E%3Cpath fill='%23d197a6' d='M0,0 L1000,0 L1000,80 Q970,100 950,180 Q930,100 890,70 Q860,60 840,150 Q820,60 760,50 Q720,50 700,190 Q680,50 620,70 Q580,80 560,210 Q540,80 490,60 Q450,50 430,160 Q410,50 340,70 Q300,80 280,180 Q260,80 220,60 Q180,50 160,140 Q140,50 90,70 Q50,80 30,170 Q10,80 0,70 Z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  filter: drop-shadow(0 8px 12px rgba(209, 151, 166, 0.25));
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-family: 'Alex Brush', cursive;
+  font-size: 2.8rem;
+  color: var(--text-dark);
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+  transform: rotate(-3deg);
+  text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+}
+
+.brand-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+}
+
+/* Sections */
+.section {
+  padding: 0 1.5rem 2rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.category-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-accent);
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  padding-left: 0.5rem;
+}
+
+/* Service Item */
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px -5px rgba(209, 151, 166, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--drip-pink);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.service-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.service-item.selected {
+  background-color: #fff8fa;
+  border-color: var(--drip-pink);
+  box-shadow: var(--shadow-soft);
+}
+
+.service-item.selected::before {
+  opacity: 1;
+}
+
+.service-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.service-name {
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.service-price {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* Radio & Checkbox */
+.radio-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #e2d1d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  background: var(--bg-white);
+}
+
+.service-item.selected .radio-check {
+  border-color: var(--drip-pink);
+}
+
+.radio-check::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--drip-pink);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--transition);
+}
+
+.service-item.selected .radio-check::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #e2d1d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  background: var(--bg-white);
+}
+
+.service-item.selected .checkbox {
+  background-color: var(--drip-pink);
+  border-color: var(--drip-pink);
+}
+
+.service-item.selected .checkbox svg {
+  color: white;
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* Date Picker */
+.date-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-white);
+  padding: 1.5rem;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 4px 15px -5px rgba(209, 151, 166, 0.15);
+}
+
+/* Calendar */
+.calendar {
+  width: 100%;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: 0 0.5rem;
+}
+
+.calendar-month-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.calendar-nav {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--drip-pink);
+  transition: var(--transition);
+}
+
+.calendar-nav:hover:not(:disabled) {
+  background-color: var(--bg-light);
+}
+
+.calendar-nav:disabled {
+  color: #e2d1d5;
+  cursor: not-allowed;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.calendar-day-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-dark);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.calendar-day:not(.empty):not(.disabled):hover {
+  background-color: #faf7f8;
+  color: var(--drip-pink);
+}
+
+.calendar-day.selected {
+  background-color: var(--drip-pink);
+  color: var(--bg-white);
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+}
+
+.calendar-day.disabled {
+  color: #d8d8d8;
+  cursor: not-allowed;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+.selected-summary {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.gallery-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 8px 20px -8px rgba(209, 151, 166, 0.3);
+  padding-bottom: 120%; /* Pinterest style vertical aspect ratio */
+}
+
+.gallery-img {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-img-wrapper:hover .gallery-img {
+  transform: scale(1.08);
+}
+
+/* WhatsApp Button */
+.whatsapp-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(252, 244, 245, 0.95) 70%, transparent);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.whatsapp-button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #e2d1d5;
+  color: var(--text-dark);
+  border: none;
+  border-radius: 30px;
+  padding: 1.1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: not-allowed;
+  transition: var(--transition);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.whatsapp-button.ready {
+  background: var(--text-dark);
+  color: var(--bg-white);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.whatsapp-button.ready:hover {
+  transform: translateY(-3px);
+  background: #251d1f;
+  box-shadow: 0 15px 30px -5px rgba(58, 46, 49, 0.4);
+}
+
+.whatsapp-button.ready:active {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Utility classes */
+.mb-6 { margin-bottom: 1.5rem; }
